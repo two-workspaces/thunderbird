@@ -34,6 +34,7 @@ Notes and limits:
 - Rendering is CPU-based (no GPU on Railway). Fine for the application UI and light media; not for GPU-accelerated work.
 - Give the service 2 GB of RAM or more; desktop applications are memory-hungry.
 - Only `/config` persists. Anything installed outside it is gone after a redeploy.
+- Updating from Thunderbird 140 to 153 upgrades the profile in `/config` in place, and an older Thunderbird can't open it afterwards. Your mail, accounts and settings carry over; if you might want to go back, copy `/config/.thunderbird` somewhere safe before you update.
 - Want a whole desktop instead of one app? The same author publishes a [Linux Desktop](https://railway.com/deploy/linux-desktop?referralCode=sLjDXb) template.
 
 ## Why Deploy Thunderbird on Railway?
