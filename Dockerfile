@@ -1,4 +1,13 @@
-FROM linuxserver/thunderbird:1153.9.0build1-0ubuntu0.24.04.1mt1-ls65
+FROM linuxserver/thunderbird:1153.9.0build1-0ubuntu0.24.04.1mt1-ls67
+
+# Fail the build if a security update has not reached the mirror.
+ARG PASSWD_MIN=1:4.17.4-2ubuntu3.2
+ARG SUDO_MIN=1.9.17p2-1ubuntu3.4
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --only-upgrade passwd login.defs sudo \
+ && rm -rf /var/lib/apt/lists/* \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' passwd)" ge "$PASSWD_MIN" \
+ && dpkg --compare-versions "$(dpkg-query -W -f='${Version}' sudo)" ge "$SUDO_MIN"
 
 # MAX_RES capped the Xvfb screen on older X11 bases. This base streams a
 # Wayland desktop, which ignores it (a 4K window became 4800x2700); on small
